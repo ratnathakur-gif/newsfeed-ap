@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>Signal — Personal News Intelligence</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>signal<span class="brand-dot">.</span></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span id="updated">Connecting to news feed…</span><button id="refresh" class="refresh-btn">↻ Refresh</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL NEWS INTELLIGENCE</div>
+      <h1>Stay ahead of<br><span>what matters.</span></h1>
+      <p>Choose the developments that matter to you. Signal finds current reporting and brings the most relevant updates to the top.</p>
+      <button id="openPrefs" class="primary-btn">✳ Customise my newsfeed</button>
+    </section>
+
+    <section class="purpose-card">
+      <div class="purpose-icon">◎</div>
+      <div><div class="eyebrow">WHY YOU'RE SEEING THESE UPDATES</div><p id="purpose">Your news purpose will appear here after you select your preferences.</p></div>
+    </section>
+
+    <section class="feed-head">
+      <div><div class="eyebrow">YOUR BRIEFING</div><h2>Top developments</h2></div>
+      <div class="feed-meta"><span id="resultCount">0 stories</span><span class="sort-label">RANKED BY ESTIMATED PERSONAL RELEVANCE</span></div>
+    </section>
+    <div id="activeFilters" class="chips"></div>
+    <div id="status" class="status">Loading the latest news…</div>
+    <section id="feed" class="feed"></section>
+    <p class="disclaimer">Signal organises publicly available reporting. Priority is a heuristic estimate of potential personal relevance, not a verified measure of impact. Publisher descriptions are shown when available; missing descriptions are not invented. Always open the original source for context.</p>
+  </main>
+
+  <div id="prefsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+    <div class="modal-panel">
+      <div class="modal-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="prefsTitle">News preferences</h2></div><button id="closePrefs" class="close-btn" aria-label="Close">×</button></div>
+      <p class="modal-intro">Select the subjects and areas that should shape your briefing. You can change these any time.</p>
+      <form id="prefsForm">
+        <label class="field-label">Topics you want to follow</label>
+        <div class="topic-grid" id="topicGrid">
+          <label class="topic"><input type="checkbox" value="Business & economy" checked><span>📈 Business & economy</span></label>
+          <label class="topic"><input type="checkbox" value="Technology & AI" checked><span>🤖 Technology & AI</span></label>
+          <label class="topic"><input type="checkbox" value="India news" checked><span>🇮🇳 India news</span></label>
+          <label class="topic"><input type="checkbox" value="World affairs"><span>🌍 World affairs</span></label>
+          <label class="topic"><input type="checkbox" value="Politics & policy"><span>🏛️ Politics & policy</span></label>
+          <label class="topic"><input type="checkbox" value="Markets & investing"><span>💹 Markets & investing</span></label>
+          <label class="topic"><input type="checkbox" value="Insurance & banking"><span>🏦 Insurance & banking</span></label>
+          <label class="topic"><input type="checkbox" value="Science & health"><span>🧬 Science & health</span></label>
+          <label class="topic"><input type="checkbox" value="Climate & energy"><span>🌱 Climate & energy</span></label>
+          <label class="topic"><input type="checkbox" value="Cybersecurity"><span>🔐 Cybersecurity</span></label>
+        </div>
+
+        <label class="field-label" for="region">Geographic focus</label>
+        <select id="region">
+          <option value="India">India</option><option value="Global">Global</option><option value="United States">United States</option>
+          <option value="Asia">Asia</option><option value="Europe">Europe</option><option value="Middle East">Middle East</option>
+        </select>
+
+        <label class="field-label" for="impact">What kind of impact matters most to you?</label>
+        <select id="impact">
+          <option value="Career and industry">Career and industry</option>
+          <option value="Personal finance and investments">Personal finance and investments</option>
+          <option value="Business and economic decisions">Business and economic decisions</option>
+          <option value="Public policy and society">Public policy and society</option>
+          <option value="Technology and future skills">Technology and future skills</option>
+          <option value="General awareness">General awareness</option>
+        </select>
+
+        <label class="field-label" for="keywords">Specific companies, sectors or keywords <span class="optional">OPTIONAL</span></label>
+        <input id="keywords" type="text" placeholder="e.g. insurance, Tata, RBI, generative AI" maxlength="180" />
+        <p class="hint">Separate multiple terms with commas. Avoid entering private or sensitive information.</p>
+        <div id="formError" class="form-error"></div>
+        <div class="modal-actions"><button type="button" id="cancelPrefs" class="secondary-btn">Cancel</button><button type="submit" class="primary-btn">Save preferences & load news</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "signal-personal-news-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "devDependencies": {
+    "vercel": "^39.2.0"
+  }
+}
